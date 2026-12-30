@@ -21,20 +21,21 @@ def export(folder: Path) -> None:
         for line in (folder / "answers.jsonl").read_text().splitlines():
             row = json.loads(line)
             q = questions[row["id"]]
+            evidence = ""
             if row["cited"]:
                 evidence = sources[row["cited"], row["start"], row["end"]]
-                writer.writerow(
-                    [
-                        q.uid,
-                        row["mode"],
-                        q.text,
-                        row["answer"],
-                        evidence,
-                        " | ".join(q.answers),
-                        "",
-                        "",
-                    ]
-                )
+            writer.writerow(
+                [
+                    q.uid,
+                    row["mode"],
+                    q.text,
+                    row["answer"],
+                    evidence,
+                    " | ".join(q.answers),
+                    "",
+                    "",
+                ]
+            )
 
 
 if __name__ == "__main__":

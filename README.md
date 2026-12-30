@@ -80,3 +80,28 @@ The pilot samples 100 answerable questions from 160 development paragraphs (276 
 The hybrid method recovered three more annotated spans than BM25 at rank three. The paired difference in span MRR@10 was +0.0097 (95% paragraph bootstrap interval −0.0202 to +0.0402). The interval includes zero. This pilot does not establish a reliable ranking advantage.
 
 [Paragraph ranks](reports/ranks.json) · [Answer-window audit](reports/spans.json)
+
+## Generation and verification
+
+Each condition used the same six answerable questions. F1 and exact match include abstentions. The sample is too small to compare models reliably.
+
+| Condition | Answered | Exact match | Token F1 | Mean tokens | p50 (s) | p95 (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Closed book | 1/6 | 0.000 | 0.037 | 46.0 | 2.7 | 27.3 |
+| BM25 | 2/6 | 0.167 | 0.181 | 396.5 | 33.4 | 40.7 |
+| Dense | 1/6 | 0.000 | 0.013 | 392.7 | 12.0 | 15.9 |
+| Hybrid | 3/6 | 0.167 | 0.306 | 392.2 | 18.2 | 36.6 |
+| Hybrid + verifier | 0/6 | 0.000 | 0.000 | 392.2 | 13.6 | 21.1 |
+| Verifier + routed retry | 0/6 | 0.000 | 0.000 | 811.5 | 18.6 | 34.9 |
+
+**The strict pipeline rejected every answer.** The hybrid generator returned three nonempty answers. One matched the reference exactly but lacked a citation. Two placed the citation before the answer. The parser expected a trailing label. With zero valid labels, automated citation accuracy is undefined. A dense retry more than doubled mean token usage without recovering an accepted answer.
+
+Measurements used a shared AMD EPYC 9V74 environment with a two-CPU quota, 8 GiB RAM and no GPU. Concurrent builds and validation tasks affected wall time. These p95 values describe only six observations. A compute price was unavailable, so cost is null in the [run summary](reports/summary.json). To estimate USD per request, set `cost_usd_per_hour` to the applicable hourly rate. For example, at a hypothetical $1 per hour, 18 seconds of compute costs $0.005.
+
+### Context-bounded abstention
+
+With the annotated paragraph supplied directly, the verifier abstained on all 12 questions, including all six answerable ones. Abstention precision was 0.50, recall was 1.00 and F1 was 0.667. **Answer coverage was zero.** The system failed to distinguish answerable from unanswerable inputs in this check.
+
+## Limitations & Failure Analysis
+
+The small candidate pool makes retrieval unusually easy. Exact copying can reject a correct paraphrase or accept irrelevant text. [The error audit](reports/failure_analysis.md) examines the three hybrid responses individually, distinguishes lexical support from semantic faithfulness and records a selected repair. No independent human review has been conducted. This project uses public data and independent study tools.
