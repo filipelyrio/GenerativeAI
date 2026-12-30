@@ -14,3 +14,12 @@ jobs:
       - run: python -m pip install uv==0.13.9
       - run: source build.env && uv sync --locked
       - run: make test
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t evidence-qa .
+      - name: Check runtime dependencies and config as the service user
+        run: |
+          docker run --rm evidence-qa python -c 'import llama_cpp; from rag_system.api import app; from rag_system.corpus import settings; print(app.title, settings())'

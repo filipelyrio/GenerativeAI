@@ -8,9 +8,9 @@ FROM python:3.12-slim
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY --from=build /app/.venv .venv
-COPY src src
-COPY configs configs
-COPY scripts scripts
+COPY --chown=65534:65534 src src
+COPY --chown=65534:65534 configs configs
+COPY --chown=65534:65534 scripts scripts
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH=/app/src OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 USER 65534
 EXPOSE 8000

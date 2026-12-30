@@ -99,3 +99,35 @@ def test_api(monkeypatch):
     assert client.get("/health").json()["ready"]
     assert client.post("/ask", json={"question": "Where?"}).json()["citation"]["source"] == "1"
     assert client.post("/ask", json={"question": "  "}).status_code == 422
+
+
+def test_source_id_alone_is_insufficient():
+    from scripts.span_audit import contains
+
+    assert contains(ONE, "1", [{"text": "Rome", "answer_start": 8}])
+    assert not contains(ONE, "1", [{"text": "Rome", "answer_start": 9}])
+    assert not contains(ONE, "2", [{"text": "Rome", "answer_start": 8}])
+
+
+def test_cost_and_denominators():
+    from rag_system.corpus import Question
+    from rag_system.evaluate import score, summarize
+
+    q = Question("id", "Which city?", "1", ["Rome"], False)
+    hit = score(q, Response("Rome", ONE, 1, 12, []), 1000)
+    miss = score(q, Response("", None, 1, 8, []), 3000)
+    metrics = summarize([hit, miss], 3.6)
+    assert metrics["citation_source_accuracy"] == 1
+    assert metrics["token_f1"] == 0.5
+    assert metrics["usd_per_query"] == pytest.approx(0.002)
+    assert summarize([miss], 0)["citation_source_accuracy"] is None
+
+
+def test_full_pipeline_stops_after_two_failures():
+    class WrongModel:
+        def generate(self, question, evidence):
+            return "Madrid [1]", 5
+
+    result = Router(FakeSearch(), WrongModel(), replace(CFG, top_k=1)).ask("Which city?")
+    assert not result.answer and result.attempts == 2 and result.tokens == 10
+    assert result.trace == ["hybrid", "unsupported", "dense", "unsupported"]

@@ -1,0 +1,502 @@
+{
+  "5725b7f389a1e219009abd60": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5726f2375951b619008f8311": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57096f37200fba1400367fe9": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "56e17e6ee3433e1400422f81": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 2
+  },
+  "5725c57a89a1e219009abe62": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "56e1aba0e3433e1400423098": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57308cf88ab72b1400f9c579": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725e45689a1e219009ac04c": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5727c55bff5b5019007d94ce": {
+    "bm25": 5,
+    "dense": 2,
+    "hybrid": 2
+  },
+  "5725fcbe271a42140099d3ad": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57096f37200fba1400367fe8": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57308cf88ab72b1400f9c576": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5733d13e4776f419006612c5": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 1
+  },
+  "5728d9403acd2414000e001e": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572a05eb3f37b31900478654": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 1
+  },
+  "57267ebfdd62a815002e872d": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572643de5951261400b5195c": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57284e9fff5b5019007da152": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "571163172419e314009555e8": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57265bdfdd62a815002e829f": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5737821cc3c5551400e51f1b": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57298ef11d0469140077952f": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725f46289a1e219009ac0fc": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57299a6f6aef051400155019": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57112686b654c5140001fbd3": {
+    "bm25": 2,
+    "dense": 2,
+    "hybrid": 2
+  },
+  "5727500f708984140094dbfe": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5705edcd52bb8914006896cc": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572755b7708984140094dc51": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57115dbe2419e314009555a5": {
+    "bm25": 2,
+    "dense": 2,
+    "hybrid": 3
+  },
+  "571ccc00dd7acb1400e4c15b": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5711623e50c2381900b54abc": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572634a789a1e219009ac56f": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572f7588947a6a140053c986": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57096e1ced30961900e84102": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5737a25ac3c5551400e51f54": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5727dc473acd2414000dee44": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5726f0e35951b619008f82f7": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5726f635dd62a815002e9656": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 2
+  },
+  "57108d69b654c5140001f984": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "571093aba58dae1900cd6a5c": {
+    "bm25": 1,
+    "dense": 4,
+    "hybrid": 1
+  },
+  "5711669550c2381900b54adf": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 2
+  },
+  "572ffe6fb2c2fd14005686ef": {
+    "bm25": 2,
+    "dense": 1,
+    "hybrid": 2
+  },
+  "57265642f1498d1400e8dc6a": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572f7588947a6a140053c987": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725fcbe271a42140099d3af": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57300761947a6a140053cf9b": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725ff8238643c19005acf4c": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5728facd4b864d1900165174": {
+    "bm25": 2,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5711119cb654c5140001fae3": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572878942ca10214002da3a2": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572ff7ab04bcaa1900d76f52": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57274a1edd62a815002e9a9e": {
+    "bm25": 2,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572867543acd2414000df9a3": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5729f4273f37b319004785fc": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57339ad74776f41900660e8a": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "573383d0d058e614000b5c36": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572671a5f1498d1400e8dfe8": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5730126ba23a5019007fcd0a": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5711119cb654c5140001fae4": {
+    "bm25": 4,
+    "dense": 1,
+    "hybrid": 2
+  },
+  "56e1b169cd28a01900c67a75": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5729f39a6aef05140015514d": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572ffb02b2c2fd14005686ba": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57286c8cff5b5019007da21a": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 1
+  },
+  "56e1bd4acd28a01900c67afc": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57106644b654c5140001f8e8": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57298ef11d04691400779530": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572665ff708984140094c4c5": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572634a789a1e219009ac56e": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572643de5951261400b5195b": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572a12381d0469140077972f": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572ff7ab04bcaa1900d76f53": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572671a5f1498d1400e8dfe6": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57261f9f271a42140099d4a9": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5737821cc3c5551400e51f1a": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572905ce1d04691400778f87": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "570953a7efce8f15003a7e01": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "572a12381d0469140077972d": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57373a9fc3c5551400e51e7b": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "571144d1a58dae1900cd6d70": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725ec8289a1e219009ac0b1": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725ca4389a1e219009abeb6": {
+    "bm25": 3,
+    "dense": 1,
+    "hybrid": 2
+  },
+  "571cac5d5efbb31900334dd3": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725daa8ec44d21400f3d6b7": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57299a6f6aef05140015501a": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5726f2375951b619008f8313": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57096e1ced30961900e84105": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57265bdfdd62a815002e82a0": {
+    "bm25": 3,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5710e8c8a58dae1900cd6b27": {
+    "bm25": 1,
+    "dense": 2,
+    "hybrid": 1
+  },
+  "572681c1dd62a815002e8798": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5726a14c708984140094cc51": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5725c57a89a1e219009abe5f": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "571093aba58dae1900cd6a60": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "5727500f708984140094dc01": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57265526708984140094c2bd": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57286c8cff5b5019007da219": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57300bf504bcaa1900d77088": {
+    "bm25": 2,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "571093aba58dae1900cd6a5f": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57335ddbd058e614000b5932": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57286d4f2ca10214002da32c": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  },
+  "57113be3a58dae1900cd6d29": {
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1
+  }
+}
