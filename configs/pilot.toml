@@ -1,0 +1,8 @@
+seed = 42
+paragraphs = 160
+queries = 100
+generation_queries = 6
+chunk_size = 128
+overlap = 24
+top_k = 3
+cost_usd_per_hour = 0.0

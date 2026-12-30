@@ -1,0 +1,22 @@
+[project]
+name = "rag-system"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "numpy>=2",
+    "faiss-cpu>=1.10",
+    "onnxruntime>=1.21",
+    "rank-bm25==0.2.2",
+    "tokenizers==0.21.4",
+    "httpx>=0.28",
+    "llama-cpp-python==0.3.16 ; platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+[dependency-groups]
+dev = ["pytest>=8","ruff>=0.11"]
+[build-system]
+requires=["hatchling"]
+build-backend="hatchling.build"
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,17 @@
+FROM python:3.12-slim AS build
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential
+RUN --mount=type=secret,id=ca,target=/tmp/ca.pem if [ -f /tmp/ca.pem ]; then export PIP_CERT=/tmp/ca.pem; fi; pip install --no-cache-dir uv==0.13.9
+COPY build.env pyproject.toml uv.lock ./
+RUN --mount=type=secret,id=ca,target=/tmp/ca.pem if [ -f /tmp/ca.pem ]; then export SSL_CERT_FILE=/tmp/ca.pem; fi; . ./build.env && uv sync --no-cache --locked --no-dev --no-install-project
+FROM python:3.12-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY --from=build /app/.venv .venv
+COPY src src
+COPY configs configs
+COPY scripts scripts
+ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH=/app/src OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+USER 65534
+EXPOSE 8000
+CMD ["uvicorn","rag_system.api:app","--host","0.0.0.0","--port","8000"]
