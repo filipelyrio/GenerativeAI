@@ -1,27 +1,33 @@
-# GenerativeAI
-Um repositório que documenta minha jornada explorando o mundo da **Generative AI** (GenAI). Aqui, você encontrará uma coleção de projetos pessoais, tutoriais e recursos que desenvolvi para aprender e experimentar com modelos de linguagem (LLMs) e outras ferramentas de GenAI.
+# Evaluation-driven retrieval for question answering
 
-## Sobre o Autor
+**Study / Research Exploration · Design stage**
 
-Sou **Filipe Lyrio**, um engenheiro com especialização em Inteligência Artificial, Machine Learning, Deep Learning, Visão Computacional e, mais recentemente, Generative AI. Este repositório é uma forma de compartilhar meus aprendizados e projetos práticos enquanto exploro as possibilidades de LLMs e outras ferramentas generativas.
+Does checking a generated answer against its sources improve citation accuracy enough to justify the extra latency? This repository documents a planned experiment. Implementation and measurements are pending.
 
-Aqui, você verá os resultados das minhas experimentações, desde protótipos simples até projetos mais elaborados.
+## Data and scope
 
-> "Acredito que a melhor forma de aprender é fazendo, e este repositório é um registro do meu aprendizado e minhas descobertas no mundo da Generative AI." - *Filipe Lyrio*
+Use [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) by Rajpurkar, Jia and Liang under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preserve paragraph IDs when splitting text into passages. Document changes and retain attribution and share-alike terms for adapted data.
 
-**O que Você Encontrará Aqui:**
+A question marked unanswerable in one paragraph may have an answer elsewhere. Evaluate abstention against the supplied paragraph separately from retrieval over the full collection.
 
-*   **Projetos Pessoais:** Exemplos de código e projetos que desenvolvi para explorar diferentes aspectos da GenAI, desde geração de texto e código até outras formas de conteúdo criativo.
-*   **Tutoriais:** Documentação dos meus processos de aprendizado e implementação, que podem servir como guia para outras pessoas interessadas no tema.
-*   **Recursos:** Links para artigos, papers, ferramentas e datasets que utilizei durante minha jornada de aprendizado.
-*   **Contribuições:** Este repositório está aberto a contribuições de pessoas interessadas em aprender e compartilhar conhecimento sobre GenAI.
+## Experimental plan
 
-**Sobre os Projetos:**
+| Comparison | What it tests |
+| --- | --- |
+| Generator alone vs. BM25 retrieval | Whether lexical search improves answer quality |
+| BM25 vs. dense vs. reciprocal rank fusion | Whether the two rankings recover complementary evidence |
+| Hybrid retrieval with and without verification | Whether checking claims improves citation accuracy |
+| Verification with and without routing | Whether a bounded retry recovers enough answers to justify its cost |
 
-Os projetos aqui apresentados são resultado das minhas próprias experimentações e adaptações de outros trabalhos encontrados nos mais diversos repositórios públicos. Eles podem não ser perfeitos, mas representam meu aprendizado e meu esforço em entender o funcionamento e as aplicações da Generative AI. Este repositório é um laboratório pessoal e um espaço para compartilhar minhas descobertas com a comunidade.
+Keep the generator and decoding settings fixed. Tune on a training subset split by article and reserve the development set for final evaluation. Report recall@5, MRR@10, token F1, citation accuracy, abstention coverage, p95 latency and estimated cost per query. Audit a sample of claims manually, including rejected answers.
 
-Sinta-se à vontade para explorar meus projetos (quando houver). Se você tiver ideias, sugestões ou quiser contribuir, sinta-se à vontade para abrir uma issue ou enviar um pull request. Vamos aprender e crescer juntos no mundo da Generative AI!
+**Results** — [TBD after running eval]
 
-[![LinkedIn](https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg)](https://www.linkedin.com/in/filipelyrio/)
+## Planned layout
 
----
+- `src/rag_system/` — ingestion, retrieval, agent coordination and API
+- `configs/` — reproducible experiment settings
+- `tests/` — ranking, citation and abstention checks
+- `reports/` — measurements and failure analysis
+
+The [GCP infrastructure study](https://github.com/filipelyrio/cloud-engineer-portfolio) is a separate reference for future deployment work.
