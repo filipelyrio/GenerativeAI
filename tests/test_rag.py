@@ -93,7 +93,7 @@ def test_qa_metrics():
 
 
 def test_api(monkeypatch):
-    router = SimpleNamespace(ask=lambda q: Response("Rome", ONE, 1, 7, ["hybrid"]))
+    router = SimpleNamespace(ask=lambda q, **kwargs: Response("Rome", ONE, 1, 7, ["hybrid"]))
     monkeypatch.setattr(app.state, "router", router, raising=False)
     client = TestClient(app)
     assert client.get("/health").json()["ready"]
@@ -131,3 +131,21 @@ def test_full_pipeline_stops_after_two_failures():
     result = Router(FakeSearch(), WrongModel(), replace(CFG, top_k=1)).ask("Which city?")
     assert not result.answer and result.attempts == 2 and result.tokens == 10
     assert result.trace == ["hybrid", "unsupported", "dense", "unsupported"]
+
+
+def test_optional_alignment_requires_one_source():
+    from rag_system.pipeline import align_uncited
+
+    assert align_uncited("Rome", [ONE, TWO]) == ONE
+    assert align_uncited("Rome", [ONE, replace(ONE, source="3")]) is None
+    assert align_uncited("Rome [9]", [ONE]) is None
+    assert align_uncited("Rome [2]", [ONE, TWO]) is None
+    assert align_uncited("UNKNOWN", [ONE]) is None
+
+
+def test_alignment_is_explicit():
+    generator = SimpleNamespace(generate=lambda q, ev: ("Paris", 5))
+    router = Router(FakeSearch(), generator, CFG)
+    assert not router.ask("Where?", mode="verified").answer
+    result = router.ask("Where?", align=True)
+    assert result.citation == TWO and "unique_span_alignment" in result.trace

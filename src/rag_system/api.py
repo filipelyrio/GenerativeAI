@@ -14,6 +14,7 @@ from .retrieval import Encoder, Retriever
 
 
 class Query(BaseModel):
+    align_uncited: bool = False
     question: str = Field(min_length=1, max_length=500)
 
     @field_validator("question")
@@ -45,7 +46,7 @@ def health() -> dict:
 def ask(query: Query) -> dict:
     with lock:
         try:
-            result = app.state.router.ask(query.question)
+            result = app.state.router.ask(query.question, align=query.align_uncited)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
     return {**asdict(result), "abstained": not result.answer}

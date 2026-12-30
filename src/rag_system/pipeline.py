@@ -70,6 +70,15 @@ class Verifier:
         )
 
 
+def align_uncited(raw: str, evidence: list[Passage]) -> Passage | None:
+    """Resolve an unlabelled answer only when a single source contains the span."""
+    if "[" in raw or "]" in raw:
+        return None
+    answer, _ = parse(raw, evidence)
+    matches = [p for p in evidence if Verifier.supported(answer, p)]
+    return matches[0] if len({p.source for p in matches}) == 1 else None
+
+
 @dataclass
 class Response:
     answer: str
@@ -86,7 +95,12 @@ class Router:
         self.cfg = cfg
 
     def ask(
-        self, question: str, mode: str = "full", bounded: list[Passage] | None = None
+        self,
+        question: str,
+        mode: str = "full",
+        bounded: list[Passage] | None = None,
+        *,
+        align: bool = False,
     ) -> Response:
         if mode not in MODES:
             raise ValueError(mode)
@@ -112,6 +126,10 @@ class Router:
             raw, usage = self.generator.generate(question, evidence)
             tokens += usage
             answer, cite = parse(raw, evidence)
+            if align and answer and cite is None:
+                cite = align_uncited(raw, evidence)
+                if cite:
+                    trace.append("unique_span_alignment")
             if mode not in ("verified", "full") or Verifier.supported(answer, cite):
                 return Response(answer, cite, attempt, tokens, trace)
             trace.append("unsupported")
