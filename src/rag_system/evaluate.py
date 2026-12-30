@@ -15,7 +15,9 @@ from .pipeline import MODES, LocalModel, Response, Router, Verifier
 from .retrieval import Encoder, Retriever
 
 
-def timing(values: list[float]) -> dict:
+def timing(values: list[float]) -> dict[str, float | None]:
+    if not values:
+        return {"p50_ms": None, "p95_ms": None}
     return {f"p{p}_ms": float(np.percentile(values, p)) for p in (50, 95)}
 
 
@@ -36,11 +38,25 @@ def score(q: Question, response: Response, ms: float) -> dict:
         "span_supported": Verifier.supported(response.answer, citation),
         "tokens": response.tokens,
         "trace": response.trace,
+        "diagnostics": response.diagnostics,
         "ms": ms,
     }
 
 
 def summarize(rows: list[dict], rate: float) -> dict:
+    if not rows:
+        return {
+            "n": 0,
+            "answered": 0,
+            "cited": 0,
+            "em": None,
+            "token_f1": None,
+            "citation_source_accuracy": None,
+            "span_support": None,
+            "tokens": None,
+            "usd_per_query": None,
+            **timing([]),
+        }
     answered = [r for r in rows if r["answer"]]
     cited = [r for r in answered if r["cited"]]
     times = [r["ms"] for r in rows]
@@ -58,15 +74,31 @@ def summarize(rows: list[dict], rate: float) -> dict:
     )
 
 
-def run(config: str, output: Path, retrieval_only: bool) -> None:
+def run(
+    config: str,
+    output: Path,
+    retrieval_only: bool,
+    *,
+    align_uncited: bool = False,
+    allow_leading_citation: bool = False,
+) -> None:
     cfg = settings(config)
     chunks, questions, negatives = load(cfg)
     retriever = Retriever(chunks, Encoder())
     output.mkdir(exist_ok=True, parents=True)
-    stats = {"config": asdict(cfg), "chunks": len(chunks), "retrieval": {}, "generation": {}}
+    stats = {
+        "config": asdict(cfg),
+        "options": {
+            "align_uncited": align_uncited,
+            "allow_leading_citation": allow_leading_citation,
+        },
+        "chunks": len(chunks),
+        "retrieval": {},
+        "generation": {},
+    }
 
     def save() -> None:
-        (output / "summary.json").write_text(json.dumps(stats, indent=2) + "\n")
+        (output / "summary.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
     ranks = {q.uid: {} for q in questions}
     for method in MODES[1:4]:
@@ -80,29 +112,41 @@ def run(config: str, output: Path, retrieval_only: bool) -> None:
             **retrieval_metrics([r[method] for r in ranks.values()]),
             **timing(times),
         }
-    (output / "ranks.json").write_text(json.dumps(ranks, indent=2) + "\n")
+    (output / "ranks.json").write_text(json.dumps(ranks, indent=2) + "\n", encoding="utf-8")
     print(stats["retrieval"], flush=True)
     save()
     if retrieval_only or not cfg.generation_queries:
         return
-    router = Router(retriever, LocalModel(cfg.seed), cfg)
-    samples = questions[: cfg.generation_queries]
-    with (output / "answers.jsonl").open("w") as log:
-        for mode in (*MODES, "bounded"):
-            rows = []
-            for q in samples + negatives if mode == "bounded" else samples:
-                bounded = [p for p in chunks if p.source == q.source] if mode == "bounded" else None
-                start = perf_counter()
-                response = router.ask(q.text, "full" if bounded else mode, bounded)
-                row = score(q, response, (perf_counter() - start) * 1000)
-                rows.append(row)
-                print(json.dumps({"mode": mode, **row}), file=log, flush=True)
-            if mode == "bounded":
-                stats["bounded_abstention"] = abstention(rows)
-            else:
-                stats["generation"][mode] = summarize(rows, cfg.cost_usd_per_hour)
-            print(mode, "complete", flush=True)
-            save()
+    model = LocalModel(cfg.seed)
+    try:
+        router = Router(retriever, model, cfg)
+        samples = questions[: cfg.generation_queries]
+        with (output / "answers.jsonl").open("w", encoding="utf-8") as log:
+            for mode in (*MODES, "bounded"):
+                rows = []
+                for q in samples + negatives if mode == "bounded" else samples:
+                    bounded = (
+                        [p for p in chunks if p.source == q.source] if mode == "bounded" else None
+                    )
+                    start = perf_counter()
+                    response = router.ask(
+                        q.text,
+                        "full" if mode == "bounded" else mode,
+                        bounded,
+                        align=align_uncited,
+                        allow_leading_citation=allow_leading_citation,
+                    )
+                    row = score(q, response, (perf_counter() - start) * 1000)
+                    rows.append(row)
+                    print(json.dumps({"mode": mode, **row}), file=log, flush=True)
+                if mode == "bounded":
+                    stats["bounded_abstention"] = abstention(rows)
+                else:
+                    stats["generation"][mode] = summarize(rows, cfg.cost_usd_per_hour)
+                print(mode, "complete", flush=True)
+                save()
+    finally:
+        model.close()
 
 
 if __name__ == "__main__":
@@ -110,5 +154,21 @@ if __name__ == "__main__":
     parser.add_argument("--config", default="configs/pilot.toml")
     parser.add_argument("--output", type=Path, default=Path("runs/pilot"))
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument(
+        "--align-uncited",
+        action="store_true",
+        help="Opt-in: attach an unlabelled answer when a single source paragraph matches.",
+    )
+    parser.add_argument(
+        "--allow-leading-citation",
+        action="store_true",
+        help="Opt-in: accept leading [n] labels in addition to trailing [n] labels.",
+    )
     args = parser.parse_args()
-    run(args.config, args.output, args.retrieval_only)
+    run(
+        args.config,
+        args.output,
+        args.retrieval_only,
+        align_uncited=args.align_uncited,
+        allow_leading_citation=args.allow_leading_citation,
+    )

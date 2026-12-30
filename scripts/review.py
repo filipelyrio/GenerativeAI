@@ -8,17 +8,30 @@ from pathlib import Path
 from rag_system.corpus import Settings, load
 
 
-def export(folder: Path) -> None:
-    summary = json.loads((folder / "summary.json").read_text())
+def export(folder: Path, *, force: bool = False) -> None:
+    summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
     chunks, positive, negative = load(Settings(**summary["config"]))
     questions = {q.uid: q for q in positive + negative}
     sources = {(p.source, p.start, p.end): p.text for p in chunks}
-    with (folder / "review.csv").open("x", newline="") as file:
+    mode = "w" if force else "x"
+    with (folder / "review.csv").open(mode, newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(
-            ["id", "mode", "question", "answer", "evidence", "references", "supported", "notes"]
+            [
+                "id",
+                "mode",
+                "question",
+                "answer",
+                "evidence",
+                "references",
+                "supported",
+                "notes",
+                "diagnostics",
+            ]
         )
-        for line in (folder / "answers.jsonl").read_text().splitlines():
+        for line in (folder / "answers.jsonl").read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
             row = json.loads(line)
             q = questions[row["id"]]
             evidence = ""
@@ -34,6 +47,7 @@ def export(folder: Path) -> None:
                     " | ".join(q.answers),
                     "",
                     "",
+                    ",".join(row.get("diagnostics", [])),
                 ]
             )
 
@@ -41,4 +55,8 @@ def export(folder: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path, default=Path("runs/pilot"), nargs="?")
-    export(parser.parse_args().folder)
+    parser.add_argument(
+        "--force", action="store_true", help="Overwrite an existing review.csv worksheet."
+    )
+    args = parser.parse_args()
+    export(args.folder, force=args.force)

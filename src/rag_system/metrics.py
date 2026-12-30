@@ -29,6 +29,8 @@ def source_rank(chunks: list[Passage], ranked: list[int], source: str) -> int | 
 
 
 def retrieval_metrics(ranks: list[int | None]) -> dict[str, float]:
+    if not ranks:
+        return {"recall@5": 0.0, "recall@10": 0.0, "mrr@10": 0.0}
     return {
         "recall@5": mean(int(bool(r and r <= 5)) for r in ranks),
         "recall@10": mean(int(r is not None) for r in ranks),
@@ -37,6 +39,8 @@ def retrieval_metrics(ranks: list[int | None]) -> dict[str, float]:
 
 
 def abstention(rows: list[dict]) -> dict:
+    if not rows:
+        return {"n": 0, "coverage": None, "precision": None, "recall": None, "f1": None}
     tp = sum(r["impossible"] and not r["answer"] for r in rows)
     predicted = sum(not r["answer"] for r in rows)
     actual = sum(r["impossible"] for r in rows)

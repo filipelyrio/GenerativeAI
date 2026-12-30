@@ -65,7 +65,7 @@ curl -s http://127.0.0.1:8000/ask -H 'Content-Type: application/json' \
   -d '{"question":"What are the two bodies that make up the European Union\u0027s legislature?","align_uncited":true}'
 ```
 
-By default, a missing or malformed citation fails the check. The optional `align_uncited` setting was added **after** inspecting pilot errors. When the model omits the label altogether, it can attach a literal answer to a single matching source paragraph. It never replaces an explicit label. The trace records `unique_span_alignment` for inferred attribution. This option is off in all six comparisons. Run `.venv/bin/python scripts/smoke.py` to inspect one selected case with local weights.
+By default, a missing or malformed citation fails the check. The optional `align_uncited` setting was added **after** inspecting pilot errors. When the model omits the label altogether, it can attach a literal answer to a single matching source paragraph. It never replaces an explicit label. The trace records `unique_span_alignment` for inferred attribution. An additional opt-in `allow_leading_citation` flag accepts leading `[n]` labels (such as `[1] Paris`) without altering the default strict parser. Both options are off by default (and off in all six reported pilot comparisons) and can also be tested explicitly via `rag_system.evaluate --align-uncited --allow-leading-citation`. Rejected attempts record structured causes in `diagnostics` (`abstained`, `missing_citation`, `leading_citation`, `invalid_citation_index`, `malformed_citation`, `unsupported_span`, or `no_evidence`). Run `.venv/bin/python scripts/smoke.py` to inspect one selected case with local weights.
 
 ## Retrieval results
 

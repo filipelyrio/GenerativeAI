@@ -14,4 +14,6 @@ COPY --chown=65534:65534 scripts scripts
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH=/app/src OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 USER 65534
 EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
 CMD ["uvicorn","rag_system.api:app","--host","0.0.0.0","--port","8000"]

@@ -1,7 +1,7 @@
 """Download immutable model revisions and verify every artifact before use."""
 
+import argparse
 import hashlib
-import sys
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -33,21 +33,29 @@ def digest(path: Path) -> str:
 
 
 def download(directory: Path, retrieval_only: bool) -> None:
-    directory.mkdir(exist_ok=True)
+    directory.mkdir(exist_ok=True, parents=True)
     for name, (url, expected) in FILES.items():
         if name == "model.gguf" and retrieval_only:
             continue
         dest = directory / name
         if not dest.exists() or digest(dest) != expected:
-            tmp = dest.with_suffix(".partial." + name)
-            with urlopen(url, timeout=120) as src, tmp.open("wb") as out:
-                while block := src.read(1024 * 1024):
-                    out.write(block)
-            if digest(tmp) != expected:
-                raise ValueError(f"Checksum mismatch for {name}")
-            tmp.replace(dest)
+            tmp = dest.with_name(f".{name}.partial")
+            try:
+                with urlopen(url, timeout=120) as src, tmp.open("wb") as out:
+                    while block := src.read(1024 * 1024):
+                        out.write(block)
+                if digest(tmp) != expected:
+                    raise ValueError(f"Checksum mismatch for {name}")
+                tmp.replace(dest)
+            except BaseException:
+                tmp.unlink(missing_ok=True)
+                raise
         print("Verified", name)
 
 
 if __name__ == "__main__":
-    download(Path("data"), "--retrieval-only" in sys.argv)
+    parser = argparse.ArgumentParser(description="Download and verify public dataset and models.")
+    parser.add_argument("--dir", type=Path, default=Path("data"))
+    parser.add_argument("--retrieval-only", action="store_true")
+    args = parser.parse_args()
+    download(args.dir, args.retrieval_only)

@@ -1,6 +1,7 @@
 """Sample source paragraphs before sampling their answerable questions."""
 
 import json
+import math
 import random
 import tomllib
 from dataclasses import dataclass
@@ -23,7 +24,11 @@ class Settings:
     def __post_init__(self) -> None:
         if not 0 <= self.overlap < self.chunk_size <= 500:
             raise ValueError("Require 0 <= overlap < chunk_size <= 500")
-        if not 1 <= self.top_k <= 10 or self.cost_usd_per_hour < 0:
+        if (
+            not 1 <= self.top_k <= 10
+            or not math.isfinite(self.cost_usd_per_hour)
+            or self.cost_usd_per_hour < 0
+        ):
             raise ValueError("Invalid retrieval depth or hourly cost")
         if (
             not 0 <= self.generation_queries <= self.queries
@@ -32,8 +37,8 @@ class Settings:
             raise ValueError("Invalid sample counts")
 
 
-def settings(path: str = "configs/pilot.toml") -> Settings:
-    return Settings(**tomllib.loads(Path(path).read_text()))
+def settings(path: str | Path = "configs/pilot.toml") -> Settings:
+    return Settings(**tomllib.loads(Path(path).read_text(encoding="utf-8")))
 
 
 @dataclass(frozen=True)
@@ -66,15 +71,19 @@ def split(source: str, title: str, text: str, tokenizer: Tokenizer, cfg: Setting
     return chunks
 
 
-def load(cfg: Settings) -> tuple[list[Passage], list[Question], list[Question]]:
-    articles = json.loads(Path("data/dev.json").read_bytes())["data"]
+def load(
+    cfg: Settings, data_dir: Path = Path("data")
+) -> tuple[list[Passage], list[Question], list[Question]]:
+    articles = json.loads((data_dir / "dev.json").read_bytes())["data"]
     pool = [
         (f"{i}.{j}", a["title"], p)
         for i, a in enumerate(articles)
         for j, p in enumerate(a["paragraphs"])
     ]
+    if cfg.paragraphs > len(pool):
+        raise ValueError(f"Requested {cfg.paragraphs} paragraphs, only {len(pool)} available")
     rng = random.Random(cfg.seed)
-    tokenizer = Tokenizer.from_file("data/tokenizer.json")
+    tokenizer = Tokenizer.from_file(str(data_dir / "tokenizer.json"))
     tokenizer.no_truncation()
     tokenizer.no_padding()
     chunks, positive, negative = [], [], []
@@ -89,4 +98,10 @@ def load(cfg: Settings) -> tuple[list[Passage], list[Question], list[Question]]:
                 q["is_impossible"],
             )
             (negative if item.impossible else positive).append(item)
+    if cfg.queries > len(positive):
+        raise ValueError(f"Requested {cfg.queries} answerable queries, only {len(positive)} found")
+    if cfg.generation_queries > len(negative):
+        raise ValueError(
+            f"Requested {cfg.generation_queries} impossible queries, only {len(negative)} found"
+        )
     return chunks, rng.sample(positive, cfg.queries), rng.sample(negative, cfg.generation_queries)
