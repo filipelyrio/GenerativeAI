@@ -6,7 +6,7 @@
 
 This experiment separates three failure points. Did search find the annotated paragraph? Did the retrieved window include the answer? Did the generator use that evidence correctly?
 
-[Experimental protocol](reports/protocol.md) · [Data and licences](DATA_LICENSE.md) · [Evaluation code](src/rag_system/evaluate.py)
+[Experimental protocol](reports/protocol.md) · [Data and licences](DATA_LICENSE.md) · [Evaluation code](src/rag_system/evaluate.py) · [Study notebook](notebooks/01_rag_architecture_and_verification_walkthrough.ipynb)
 
 ## Run locally
 
